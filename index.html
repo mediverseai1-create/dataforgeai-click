@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataForge AI — Enterprise Data Engineering & Intelligent Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#6D28D9;
+    --indigo:#4338CA;
+    --lavender:#A78BFA;
+    --violet:#C4B5FD;
+    --bg:#F3F0FF;
+    --mist:#ECE8FF;
+    --card:#F8F6FF;
+    --ink:#312E81;
+    --muted:#5B5F97;
+    --success:#22C55E;
+    --border:#DDD4FA;
+    --shadow-sm:0 1px 2px rgba(49,46,129,0.05);
+    --shadow-md:0 10px 26px rgba(109,40,217,0.10), 0 2px 6px rgba(49,46,129,0.05);
+    --shadow-lg:0 26px 64px rgba(109,40,217,0.18), 0 8px 20px rgba(49,46,129,0.08);
+    --radius:20px;
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--muted);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;color:var(--ink);margin:0;letter-spacing:-0.02em;}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  section{padding:118px 0;}
+  @media (max-width:768px){ section{padding:70px 0;} .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;
+    letter-spacing:0.08em;text-transform:uppercase;color:var(--purple);background:var(--violet);
+    padding:7px 14px;border-radius:100px;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--indigo);display:inline-block;}
+
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(243,240,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{max-width:var(--maxw);margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:78px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);}
+  .logo-mark{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--lavender) 0%, var(--purple) 100%);
+    position:relative;flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:"";position:absolute;inset:9px;border-radius:2px;
+    background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4));
+  }
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--muted);transition:color .15s ease;}
+  .nav-links a:hover{color:var(--purple);}
+  .nav-cta{display:flex;gap:12px;align-items:center;}
+  @media (max-width:960px){ .nav-links{display:none;} .nav-cta .btn-ghost{display:none;} }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:600;font-size:14.5px;padding:13px 26px;border-radius:100px;
+    border:1px solid transparent;cursor:pointer;white-space:nowrap;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--indigo) 0%, var(--purple) 100%);
+    color:#fff;box-shadow:0 8px 20px rgba(109,40,217,0.28);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(109,40,217,0.34);}
+  .btn-ghost{background:var(--card);color:var(--ink);border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-1px);}
+  .btn-sm{padding:10px 18px;font-size:13.5px;}
+
+  .hero{
+    padding:100px 0 40px;
+    background:radial-gradient(680px 380px at 84% -8%, var(--violet) 0%, rgba(196,181,253,0) 68%), var(--bg);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  @media (max-width:960px){ .hero-inner{grid-template-columns:1fr;} }
+  .hero h1{font-size:50px;line-height:1.08;font-weight:800;}
+  @media (max-width:640px){ .hero h1{font-size:34px;} }
+  .hero h1 .accent{color:var(--purple);}
+  .hero p.lead{font-size:18px;color:var(--muted);margin-top:22px;max-width:520px;line-height:1.65;}
+  .hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .hero-meta{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;}
+  .hero-meta div{font-size:13px;color:var(--muted);}
+  .hero-meta strong{display:block;font-family:'Manrope',sans-serif;color:var(--ink);font-size:22px;font-weight:800;}
+
+  /* Signature: data pipeline console */
+  .console{
+    background:#251E42;border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;
+    border:1px solid #362a5c;
+    transform:perspective(1400px) rotateY(-4deg) rotateX(1deg);
+  }
+  @media (max-width:960px){ .console{transform:none;} }
+  .console-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;background:#2d2450;border-bottom:1px solid #3c2f66;}
+  .console-dot{width:10px;height:10px;border-radius:50%;}
+  .console-title{margin-left:10px;font-size:12.5px;color:#b3a4dd;font-weight:500;letter-spacing:0.02em;}
+  .console-body{padding:22px;display:flex;flex-direction:column;gap:16px;}
+  .c-row{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;}
+  @media (max-width:520px){ .c-row{grid-template-columns:1fr;} }
+  .c-card{background:#2d2450;border:1px solid #3c2f66;border-radius:14px;padding:16px;}
+  .c-label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#a596cf;font-weight:600;margin-bottom:10px;}
+  .c-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  .c-kpi{background:#2d2450;border:1px solid #3c2f66;border-radius:14px;padding:14px;}
+  .c-kpi .num{font-family:'Manrope',sans-serif;font-size:21px;font-weight:800;color:#f7f5ff;}
+  .c-kpi .delta{font-size:11.5px;font-weight:600;margin-top:2px;}
+  .c-kpi .delta.up{color:#86efac;}
+  .c-kpi .delta.down{color:#fca5a5;}
+  .c-kpi .lbl{font-size:11px;color:#a596cf;margin-top:6px;}
+  .pipe-row{display:flex;align-items:center;gap:10px;font-size:12px;color:#d4c9f7;margin-bottom:9px;}
+  .pipe-row:last-child{margin-bottom:0;}
+  .pipe-bar-track{flex:1;height:6px;background:#3c2f66;border-radius:4px;overflow:hidden;}
+  .pipe-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--indigo),var(--lavender));}
+  .pipe-status{width:52px;text-align:right;color:#a596cf;font-variant-numeric:tabular-nums;font-size:11px;}
+
+  .lineage{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .lineage-node{
+    font-size:10.5px;color:#d4c9f7;background:#251e42;border:1px solid #3c2f66;
+    padding:6px 10px;border-radius:8px;
+  }
+  .lineage-arrow{color:#6f63a3;font-size:12px;}
+
+  .sec-head{max-width:640px;margin-bottom:56px;}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .sec-head h2{font-size:36px;font-weight:800;line-height:1.15;}
+  .sec-head p{font-size:16.5px;margin-top:16px;color:var(--muted);}
+
+  .band-mist{background:var(--mist);}
+  .band-dark{background:#251E42;color:#e5deff;}
+  .band-dark .sec-head h2, .band-dark h3, .band-dark h4{color:#f7f5ff;}
+  .band-dark .sec-head p, .band-dark p{color:#bdb0e6;}
+
+  .grid{display:grid;gap:20px;}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:960px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .grid-4,.grid-3{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#c4b5fd;}
+  .card .icon{
+    width:44px;height:44px;border-radius:12px;background:var(--violet);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .card h4{font-size:17px;font-weight:700;margin-bottom:8px;}
+  .card p{font-size:14.5px;color:var(--muted);}
+
+  .tag{
+    display:inline-block;padding:9px 16px;border-radius:100px;
+    background:var(--card);border:1px solid var(--border);font-size:13.5px;font-weight:500;color:var(--ink);
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;}
+
+  .why-list{display:flex;flex-direction:column;}
+  .why-item{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--border);}
+  .why-item:last-child{border-bottom:1px solid var(--border);}
+  .why-num{font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;color:var(--purple);display:flex;align-items:flex-start;padding-top:2px;}
+  .why-item h4{font-size:18px;margin-bottom:6px;}
+  .why-item p{font-size:14.5px;color:var(--muted);}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  @media (max-width:900px){ .split{grid-template-columns:1fr;gap:36px;} }
+  .split.reverse .split-media{order:2;}
+  @media (max-width:900px){ .split.reverse .split-media{order:0;} }
+
+  .mini-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
+  .chip-list{display:flex;flex-direction:column;gap:14px;}
+  .chip-item{
+    display:flex;align-items:center;gap:12px;
+    background:var(--mist);border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+    font-size:14px;font-weight:500;color:var(--ink);
+  }
+  .chip-dot{width:8px;height:8px;border-radius:50%;background:var(--indigo);flex-shrink:0;}
+
+  .integ-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  @media (max-width:768px){ .integ-grid{grid-template-columns:repeat(2,1fr);} }
+  .integ-item{border:1px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--card);}
+
+  .sec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:900px){ .sec-grid{grid-template-columns:repeat(2,1fr);} }
+  .sec-card{border:1px solid #3c2f66;border-radius:14px;padding:20px;background:#2d2450;}
+  .sec-card h4{font-size:15px;margin-bottom:6px;}
+  .sec-card p{font-size:13px;}
+
+  .faq{max-width:760px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--border);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:16.5px;color:var(--ink);
+  }
+  .faq-plus{
+    width:26px;height:26px;border-radius:50%;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;
+    transition:transform .25s ease;
+  }
+  .faq-plus::before,.faq-plus::after{content:"";position:absolute;background:var(--purple);}
+  .faq-plus::before{width:11px;height:1.6px;}
+  .faq-plus::after{width:1.6px;height:11px;transition:transform .25s ease;}
+  .faq-item.open .faq-plus::after{transform:scale(0);}
+  .faq-item.open .faq-plus{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding-bottom:22px;font-size:14.5px;color:var(--muted);max-width:640px;}
+
+  .cta-band{
+    background:linear-gradient(135deg,var(--indigo) 0%, var(--purple) 100%);
+    border-radius:28px;padding:64px 56px;text-align:center;color:#fff;position:relative;overflow:hidden;
+  }
+  .cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 240px at 15% 0%, rgba(255,255,255,0.18), transparent 60%);}
+  .cta-band h2{color:#fff;font-size:32px;position:relative;}
+  .cta-band p{color:rgba(255,255,255,0.92);margin-top:14px;font-size:16px;position:relative;}
+  .cta-band .hero-ctas{justify-content:center;position:relative;}
+  .cta-band .btn-ghost{background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);}
+  .cta-band .btn-ghost:hover{background:rgba(255,255,255,0.22);}
+  .cta-band .btn-primary{background:#fff;color:var(--purple);box-shadow:none;}
+  .cta-band .btn-primary:hover{background:#fff;}
+  @media (max-width:640px){ .cta-band{padding:44px 26px;} }
+
+  footer{background:var(--mist);border-top:1px solid var(--border);padding:64px 0 32px;}
+  .foot-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px;}
+  @media (max-width:900px){ .foot-grid{grid-template-columns:repeat(2,1fr);} }
+  .foot-grid h5{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink);font-weight:700;margin-bottom:16px;}
+  .foot-grid a{display:block;font-size:14px;color:var(--muted);margin-bottom:11px;}
+  .foot-grid a:hover{color:var(--purple);}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    margin-top:56px;padding-top:28px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);
+  }
+
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(49,46,129,0.55);backdrop-filter:blur(3px);
+    display:none;align-items:flex-start;justify-content:center;z-index:1000;padding:48px 20px;overflow-y:auto;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--bg);border-radius:22px;max-width:640px;width:100%;box-shadow:var(--shadow-lg);position:relative;animation:modalIn .25s ease;}
+  @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98);}to{opacity:1;transform:none;}}
+  .modal-head{display:flex;justify-content:space-between;align-items:flex-start;padding:30px 32px 0;}
+  .modal-close{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);
+    cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .modal-body{padding:20px 32px 32px;}
+  .modal-body h3{font-size:24px;margin-bottom:8px;}
+  .modal-body p.sub{font-size:14.5px;color:var(--muted);margin-bottom:26px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:520px){ .form-grid{grid-template-columns:1fr;} }
+  .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:13px;font-weight:600;color:var(--ink);}
+  .field input, .field select, .field textarea{
+    font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink);
+    border:1px solid var(--border);border-radius:10px;padding:11px 14px;
+    background:var(--card);outline:none;transition:border-color .15s ease, background .15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--purple);}
+  .field textarea{resize:vertical;min-height:90px;font-family:'Inter',sans-serif;}
+  .form-submit{width:100%;justify-content:center;margin-top:6px;padding:14px;font-size:15px;}
+  .thanks{display:none;text-align:center;padding:12px 0 8px;}
+  .thanks.show{display:block;}
+  .thanks-icon{width:56px;height:56px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+  .thanks h3{margin-bottom:10px;}
+  .thanks p{font-size:14.5px;color:var(--muted);max-width:420px;margin:0 auto 6px;}
+  .thanks .email-line{margin-top:16px;font-weight:600;color:var(--purple);}
+
+  :focus-visible{outline:2px solid var(--purple);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important;} html{scroll-behavior:auto;} }
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><span class="logo-mark"></span>DataForge AI</a>
+    <div class="nav-links">
+      <a href="#platform">Platform</a>
+      <a href="#capabilities">AI Capabilities</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#security">Security</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQs</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost btn-sm" data-open-modal="sales">Contact Sales</a>
+      <a href="#" class="btn btn-primary btn-sm" data-open-modal="demo">Request a Demo</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Enterprise AI for Data Engineering</div>
+        <h1>Transform fragmented data into <span class="accent">enterprise intelligence.</span></h1>
+        <p class="lead">DataForge AI unifies, prepares, governs, and operationalizes enterprise data — automating integration, ETL, data quality monitoring, and analytics so your organization can build a trusted, AI-ready data foundation.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-primary" data-open-modal="demo">Request a Demo</a>
+          <a href="#" class="btn btn-ghost" data-open-modal="sales">Contact Sales</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>10+</strong>capabilities in one platform</div>
+          <div><strong>Azure</strong>enterprise-scale infrastructure</div>
+          <div><strong>API-first</strong>architecture</div>
+        </div>
+      </div>
+
+      <div class="console reveal">
+        <div class="console-bar">
+          <span class="console-dot" style="background:#fca5a5"></span>
+          <span class="console-dot" style="background:#fcd98f"></span>
+          <span class="console-dot" style="background:#86efac"></span>
+          <span class="console-title">dataforge — pipeline orchestration console</span>
+        </div>
+        <div class="console-body">
+          <div class="c-kpis">
+            <div class="c-kpi">
+              <div class="num">1,842</div>
+              <div class="delta up">▲ 4.6%</div>
+              <div class="lbl">Pipelines running</div>
+            </div>
+            <div class="c-kpi">
+              <div class="num">99.94%</div>
+              <div class="delta up">▲ 0.2 pts</div>
+              <div class="lbl">Data quality score</div>
+            </div>
+            <div class="c-kpi">
+              <div class="num">6</div>
+              <div class="delta down">▲ new</div>
+              <div class="lbl">Schema anomalies</div>
+            </div>
+          </div>
+
+          <div class="c-row">
+            <div class="c-card">
+              <div class="c-label">ETL Pipeline Status</div>
+              <div class="pipe-row"><span style="width:78px">Ingest</span><span class="pipe-bar-track"><span class="pipe-bar-fill" style="width:100%"></span></span><span class="pipe-status">Healthy</span></div>
+              <div class="pipe-row"><span style="width:78px">Transform</span><span class="pipe-bar-track"><span class="pipe-bar-fill" style="width:92%"></span></span><span class="pipe-status">Healthy</span></div>
+              <div class="pipe-row"><span style="width:78px">Validate</span><span class="pipe-bar-track"><span class="pipe-bar-fill" style="width:68%"></span></span><span class="pipe-status">Review</span></div>
+              <div class="pipe-row"><span style="width:78px">Publish</span><span class="pipe-bar-track"><span class="pipe-bar-fill" style="width:88%"></span></span><span class="pipe-status">Healthy</span></div>
+            </div>
+            <div class="c-card">
+              <div class="c-label">Predictive Forecast — Demand Trend</div>
+              <svg viewBox="0 0 300 90" width="100%" height="90" preserveAspectRatio="none">
+                <polyline points="0,64 30,60 60,50 90,54 120,40 150,44 180,28 210,32 240,18 270,22 300,10"
+                  fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="0,64 30,60 60,50 90,54 120,40 150,44 180,28 210,32 240,18 270,22 300,10 300,90 0,90"
+                  fill="rgba(167,139,250,0.16)" stroke="none"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="c-card">
+            <div class="c-label">Data Lineage — Customer 360 Dataset</div>
+            <div class="lineage">
+              <span class="lineage-node">CRM</span><span class="lineage-arrow">→</span>
+              <span class="lineage-node">Ingestion Layer</span><span class="lineage-arrow">→</span>
+              <span class="lineage-node">Transform</span><span class="lineage-arrow">→</span>
+              <span class="lineage-node">Data Catalog</span><span class="lineage-arrow">→</span>
+              <span class="lineage-node">BI &amp; AI Models</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM OVERVIEW -->
+  <section id="platform">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="eyebrow" style="margin-left:auto;margin-right:auto;display:inline-flex;">Intelligent data engineering</div>
+        <h2>Enormous volumes of data. Trapped across disconnected systems.</h2>
+        <p>Organizations generate enormous volumes of structured and unstructured data every day, yet valuable business intelligence is often trapped across disconnected systems, legacy databases, spreadsheets, SaaS applications, and cloud platforms. DataForge AI transforms raw business data into trusted, analytics-ready assets.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.5" stroke="#6D28D9" stroke-width="2"/><circle cx="18" cy="6" r="2.5" stroke="#6D28D9" stroke-width="2"/><circle cx="12" cy="18" r="2.5" stroke="#6D28D9" stroke-width="2"/><path d="M8.2 7.2L11 16M15.8 7.2L13 16M8.5 6h7" stroke="#6D28D9" stroke-width="1.6"/></svg>
+          </div>
+          <h4>Intelligent Data Integration</h4>
+          <p>Connect and consolidate data from cloud applications, databases, APIs, and enterprise systems into a unified environment.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h4>AI-Powered Data Preparation</h4>
+          <p>Automatically clean, standardize, transform, enrich, and validate enterprise datasets before analytics and AI consumption.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h4>Intelligent ETL &amp; ELT Automation</h4>
+          <p>Automate complex data ingestion, transformation, orchestration, and synchronization workflows.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#6D28D9" stroke-width="2"/><path d="M12 8v4l3 2" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h4>Data Quality Monitoring</h4>
+          <p>Continuously detect duplicate records, missing values, inconsistencies, and schema changes before they impact operations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE FEATURES -->
+  <section class="band-mist">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Everything your organization needs, in one intelligent platform</h2>
+        <p>A single foundation for enterprise data across integration, governance, and analytics.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <h4>Enterprise Data Catalog</h4>
+          <p>A centralized catalog of enterprise datasets with metadata discovery, business definitions, and lineage tracking.</p>
+        </div>
+        <div class="card">
+          <h4>AI Analytics</h4>
+          <p>Generate dashboards, business summaries, and trend analysis using natural language queries and machine learning.</p>
+        </div>
+        <div class="card">
+          <h4>Predictive Intelligence</h4>
+          <p>Forecast operational trends, customer behavior, demand patterns, and business performance.</p>
+        </div>
+        <div class="card">
+          <h4>Data Governance</h4>
+          <p>Manage data ownership, access policies, lineage, and compliance requirements across enterprise environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT FOR MODERN DATA-DRIVEN ORGS -->
+  <section id="solutions">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Built for modern data-driven organizations</div>
+        <h2 style="font-size:32px;">Enterprise analytics, machine learning models, or large-scale data infrastructure — the intelligence is already built for it.</h2>
+        <p style="margin-top:18px;font-size:15.5px;">Whether you're building enterprise analytics, powering machine learning models, modernizing business intelligence, or managing large-scale data infrastructure, DataForge AI provides intelligent capabilities designed for organizations of every size.</p>
+      </div>
+      <div class="mini-panel">
+        <div class="tag-row">
+          <span class="tag">Financial Institutions</span>
+          <span class="tag">Healthcare Organizations</span>
+          <span class="tag">Manufacturing Companies</span>
+          <span class="tag">Retail Enterprises</span>
+          <span class="tag">Logistics Providers</span>
+          <span class="tag">Government Agencies</span>
+          <span class="tag">Telecommunications Companies</span>
+          <span class="tag">Energy Organizations</span>
+          <span class="tag">Technology Companies</span>
+          <span class="tag">Professional Services Firms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI CAPABILITIES -->
+  <section id="capabilities" class="band-dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" style="background:rgba(196,181,253,0.16);color:var(--violet);">Enterprise AI</div>
+        <h2>Enterprise AI built for data intelligence</h2>
+        <p>DataForge AI combines multiple AI technologies to modernize enterprise data engineering and analytics.</p>
+      </div>
+      <div class="tag-row">
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Large Language Models</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Machine Learning</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Natural Language Processing</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Intelligent Data Mapping</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Predictive Analytics</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Retrieval-Augmented Generation</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Data Classification</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">AI Workflow Automation</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Semantic Search</span>
+        <span class="tag" style="background:#2d2450;border-color:#3c2f66;color:#ece7fb;">Automated Data Profiling</span>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:44px;">
+        <div class="sec-card">
+          <h4>Enterprise Data Pipelines</h4>
+          <p>Build, monitor, and automate reliable data pipelines that move information securely across enterprise systems.</p>
+        </div>
+        <div class="sec-card">
+          <h4>AI Data Transformation</h4>
+          <p>Automatically normalize, cleanse, enrich, and structure raw business data into analytics-ready datasets.</p>
+        </div>
+        <div class="sec-card">
+          <h4>Unified Data Platform</h4>
+          <p>Bring together structured, semi-structured, and unstructured data into one centralized environment.</p>
+        </div>
+        <div class="sec-card">
+          <h4>Intelligent Business Analytics</h4>
+          <p>Generate executive dashboards and business intelligence reports with AI-assisted insights.</p>
+        </div>
+        <div class="sec-card">
+          <h4>Data Lineage &amp; Governance</h4>
+          <p>Track how data moves throughout your organization while maintaining governance and transparency.</p>
+        </div>
+        <div class="sec-card">
+          <h4>Enterprise AI Readiness</h4>
+          <p>Prepare enterprise data for machine learning, AI model training, forecasting, and intelligent automation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section>
+    <div class="wrap split reverse">
+      <div class="split-media">
+        <div class="mini-panel">
+          <div class="chip-list">
+            <div class="chip-item"><span class="chip-dot"></span>Eliminate data silos into a single trusted platform</div>
+            <div class="chip-item"><span class="chip-dot"></span>Reduce time to prepare, transform, and analyze data</div>
+            <div class="chip-item"><span class="chip-dot"></span>Detect and resolve data quality issues automatically</div>
+            <div class="chip-item"><span class="chip-dot"></span>Build trusted datasets for predictive analytics &amp; AI</div>
+            <div class="chip-item"><span class="chip-dot"></span>Operate with enterprise-grade security &amp; governance</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Why organizations choose us</div>
+        <h2 style="font-size:32px;">Software that turns fragmented data into an executive decision.</h2>
+        <div class="why-list" style="margin-top:24px;">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div>
+              <h4>Unified enterprise data</h4>
+              <p>Eliminate data silos by bringing information together into a single trusted platform.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div>
+              <h4>Faster analytics</h4>
+              <p>Reduce the time required to prepare, transform, and analyze enterprise data.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div>
+              <h4>AI-ready infrastructure</h4>
+              <p>Build trusted datasets that support predictive analytics, machine learning, and enterprise AI.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="band-mist">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>Industries we support</h2>
+      </div>
+      <div class="tag-row" style="justify-content:center;">
+        <span class="tag">Banking &amp; Financial Services</span>
+        <span class="tag">Healthcare</span>
+        <span class="tag">Manufacturing</span>
+        <span class="tag">Retail &amp; E-commerce</span>
+        <span class="tag">Logistics &amp; Transportation</span>
+        <span class="tag">Telecommunications</span>
+        <span class="tag">Government</span>
+        <span class="tag">Insurance</span>
+        <span class="tag">Energy &amp; Utilities</span>
+        <span class="tag">Technology</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATIONS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Platform integrations</div>
+        <h2>Fits into the enterprise data stack you already use</h2>
+        <p>DataForge AI is designed to integrate seamlessly into modern enterprise technology ecosystems.</p>
+      </div>
+      <div class="integ-grid">
+        <div class="integ-item">Microsoft 365</div>
+        <div class="integ-item">Microsoft Teams</div>
+        <div class="integ-item">Outlook</div>
+        <div class="integ-item">Azure AI Services</div>
+        <div class="integ-item">Azure SQL Database</div>
+        <div class="integ-item">Azure Data Lake Storage</div>
+        <div class="integ-item">Azure Blob Storage</div>
+        <div class="integ-item">Azure Synapse Analytics</div>
+        <div class="integ-item">Azure Data Factory</div>
+        <div class="integ-item">Power BI</div>
+        <div class="integ-item">Snowflake</div>
+        <div class="integ-item">Databricks</div>
+        <div class="integ-item">PostgreSQL</div>
+        <div class="integ-item">MySQL</div>
+        <div class="integ-item">SQL Server</div>
+        <div class="integ-item">Oracle Database</div>
+        <div class="integ-item">Salesforce</div>
+        <div class="integ-item">SAP</div>
+        <div class="integ-item">REST APIs</div>
+        <div class="integ-item">Enterprise Identity Providers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section id="security" class="band-dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" style="background:rgba(196,181,253,0.16);color:var(--violet);">Security &amp; compliance</div>
+        <h2>Security, governance, and resilience at the core</h2>
+        <p>DataForge AI is designed using enterprise-grade security principles to help organizations protect sensitive business information throughout the data lifecycle.</p>
+      </div>
+      <div class="sec-grid">
+        <div class="sec-card"><h4>End-to-end encryption</h4><p>Data protected in transit and at rest.</p></div>
+        <div class="sec-card"><h4>Role-based access control</h4><p>Granular permissions across your organization.</p></div>
+        <div class="sec-card"><h4>Multi-factor authentication</h4><p>Verified access at every login.</p></div>
+        <div class="sec-card"><h4>Audit logging</h4><p>Full visibility into platform activity.</p></div>
+        <div class="sec-card"><h4>Secure cloud storage</h4><p>Enterprise-grade data infrastructure.</p></div>
+        <div class="sec-card"><h4>API authentication</h4><p>Protected, authenticated integrations.</p></div>
+        <div class="sec-card"><h4>Enterprise identity integration</h4><p>Seamless SSO and identity integration.</p></div>
+        <div class="sec-card"><h4>Automated backup &amp; recovery</h4><p>Resilient infrastructure built for continuity.</p></div>
+      </div>
+      <p style="margin-top:40px;font-size:14px;color:#a596cf;">Architected as a cloud-native SaaS platform, DataForge AI is designed to leverage Azure for GPU-backed AI model training and inference, Azure Data Lake Storage, Azure SQL Database, managed databases, identity and access management, scalable APIs, AI-powered data transformation, enterprise search indexing, monitoring and observability, high-availability infrastructure, data pipeline orchestration, and analytics workloads.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap" style="max-width:760px;">
+      <div class="eyebrow">About DataForge AI</div>
+      <h2 style="font-size:32px;">Building intelligent software for modern enterprise data operations</h2>
+      <p style="margin-top:20px;font-size:16px;">DataForge AI is building intelligent software that helps organizations modernize enterprise data operations through responsible artificial intelligence. We believe data teams should spend less time building and maintaining complex data pipelines and more time delivering trusted insights that drive innovation and business growth.</p>
+      <p style="margin-top:16px;font-size:16px;">DataForge AI is led by an underrepresented founder committed to building secure, enterprise-ready AI solutions that help organizations unlock the full value of their data.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band-mist">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q">Is DataForge AI a data warehouse?<span class="faq-plus"></span></button>
+          <div class="faq-a"><p>No. DataForge AI is an AI-powered data engineering and analytics platform that complements existing databases, data warehouses, and business intelligence tools by automating data preparation, integration, governance, and analytics.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can DataForge AI integrate with our existing systems?<span class="faq-plus"></span></button>
+          <div class="faq-a"><p>Yes. DataForge AI is built with an API-first architecture and integrates with cloud platforms, databases, enterprise applications, analytics platforms, and business intelligence tools.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is DataForge AI suitable for large enterprises?<span class="faq-plus"></span></button>
+          <div class="faq-a"><p>Yes. The platform is designed to support organizations ranging from growing technology companies to global enterprises managing complex data environments.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How does DataForge AI improve enterprise analytics?<span class="faq-plus"></span></button>
+          <div class="faq-a"><p>DataForge AI uses artificial intelligence, machine learning, and intelligent automation to unify enterprise data, improve quality, automate data engineering, and generate actionable business insights faster.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is our enterprise data secure?<span class="faq-plus"></span></button>
+          <div class="faq-a"><p>DataForge AI is built using enterprise-grade security principles including encryption, authentication, role-based access controls, audit logging, governance capabilities, and secure cloud infrastructure.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Ready to build an AI-ready data foundation?</h2>
+        <p>Empower your organization with AI-powered data engineering and intelligent analytics designed for modern enterprises.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-primary" data-open-modal="demo">Request a Demo</a>
+          <a href="#" class="btn btn-ghost" data-open-modal="sales">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark"></span>DataForge AI</a>
+        <p style="margin-top:16px;font-size:14px;max-width:260px;">AI-powered data engineering and intelligent analytics for modern enterprises.</p>
+      </div>
+      <div>
+        <h5>Platform</h5>
+        <a href="#platform">Overview</a>
+        <a href="#capabilities">AI Capabilities</a>
+        <a href="#security">Security</a>
+      </div>
+      <div>
+        <h5>Solutions</h5>
+        <a href="#solutions">Industries</a>
+        <a href="#solutions">Enterprise Analytics</a>
+        <a href="#solutions">Data Governance</a>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <a href="#about">About</a>
+        <a href="#faq">FAQs</a>
+        <a href="#" data-open-modal="sales">Contact</a>
+      </div>
+      <div>
+        <h5>Get Started</h5>
+        <a href="#" data-open-modal="demo">Request a Demo</a>
+        <a href="mailto:tech@dataforgeai.click">tech@dataforgeai.click</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 DataForge AI. All rights reserved. · Privacy Policy · Terms of Service</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL: Request Demo / Contact Sales -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div></div>
+      <button class="modal-close" id="modal-close" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4L4 20" stroke="#312E81" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+
+      <div id="form-view">
+        <h3 id="modal-title">See DataForge AI in Action</h3>
+        <p class="sub" id="modal-sub">Complete the form below, and a member of our team will contact you to understand your organization's data strategy, analytics goals, and infrastructure requirements before scheduling a personalized product demonstration.</p>
+
+        <form id="demo-form">
+          <div class="form-grid">
+            <div class="field"><label>Full Name</label><input type="text" required></div>
+            <div class="field"><label>Business Email</label><input type="email" required></div>
+            <div class="field"><label>Company Name</label><input type="text" required></div>
+            <div class="field"><label>Job Title</label><input type="text" required></div>
+            <div class="field full">
+              <label>Organization Type</label>
+              <select required>
+                <option value="">Select an option</option>
+                <option>Technology Company</option>
+                <option>Financial Institution</option>
+                <option>Healthcare Organization</option>
+                <option>Manufacturing Company</option>
+                <option>Retail &amp; E-commerce</option>
+                <option>Logistics &amp; Supply Chain</option>
+                <option>Government Agency</option>
+                <option>Telecommunications Company</option>
+                <option>Energy &amp; Utilities</option>
+                <option>Professional Services Firm</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Primary Use Case</label>
+              <textarea placeholder="e.g. Enterprise data integration, ETL &amp; ELT automation, data governance, predictive analytics…"></textarea>
+            </div>
+            <div class="field">
+              <label>Estimated Organization Size (Optional)</label>
+              <select>
+                <option value="">Select an option</option>
+                <option>1–20 Employees</option>
+                <option>21–100 Employees</option>
+                <option>101–500 Employees</option>
+                <option>501–2,000 Employees</option>
+                <option>2,000+ Employees</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Preferred Contact Method</label>
+              <select>
+                <option>Business Email</option>
+                <option>Microsoft Teams</option>
+                <option>Phone Call</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Preferred Demo Date</label>
+              <input type="date">
+            </div>
+            <div class="field full">
+              <label>Additional Information (Optional)</label>
+              <textarea placeholder="Tell us about your current data infrastructure, analytics challenges, existing platforms, or cloud environment."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Submit Request</button>
+        </form>
+      </div>
+
+      <div class="thanks" id="thanks-view">
+        <div class="thanks-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#6D28D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Thank you for your interest in DataForge AI</h3>
+        <p>We've received your request. A member of our Enterprise Data &amp; AI Solutions team will contact you within 1–2 business days to confirm your preferred demo date and schedule your personalized demonstration.</p>
+        <p class="email-line">tech@dataforgeai.click</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('modal-overlay');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSub = document.getElementById('modal-sub');
+  const formView = document.getElementById('form-view');
+  const thanksView = document.getElementById('thanks-view');
+  const demoForm = document.getElementById('demo-form');
+
+  function openModal(kind){
+    formView.style.display = 'block';
+    thanksView.classList.remove('show');
+    demoForm.reset();
+    if(kind === 'sales'){
+      modalTitle.textContent = 'Speak with Our Enterprise Data & AI Solutions Team';
+      modalSub.textContent = "Whether you're modernizing your data infrastructure, building AI-ready datasets, improving business intelligence, or automating enterprise data engineering workflows, tell us about your organization and a member of our team will follow up.";
+    } else {
+      modalTitle.textContent = 'See DataForge AI in Action';
+      modalSub.textContent = "Complete the form below, and a member of our team will contact you to understand your organization's data strategy, analytics goals, and infrastructure requirements before scheduling a personalized product demonstration.";
+    }
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-open-modal]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.preventDefault();
+      openModal(el.getAttribute('data-open-modal'));
+    });
+  });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+  demoForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    formView.style.display = 'none';
+    thanksView.classList.add('show');
+  });
+
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other=>{
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
